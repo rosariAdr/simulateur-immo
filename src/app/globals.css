@@ -77,6 +77,22 @@
   --interets-texte: #c46c5a;
   --assurance-texte: #a581c6;
   --marches-texte: #4d87c7;
+
+  /**
+   * ORNEMENT — famille DISJOINTE de la palette sémantique. Voir brief §10.2.
+   *
+   * L'ornement se construit sur encre, papier, panneau, filet et accent laiton,
+   * plus ces jetons `--ornement-*` nommés pour cet usage. Aucune des quatre
+   * teintes de série — capital, intérêts, assurance, marchés — n'entre ici :
+   * employées hors de leur sens, elles détruiraient la convention partout où
+   * elle enseigne. Ces valeurs ne portent jamais de texte ; le contraste du
+   * texte se mesure toujours sur le fond réel (brief §10.4).
+   */
+  --ornement-cartouche: #1a212c;               /* fond posé d'un moment de bascule, entre papier et panneau */
+  --ornement-voile: rgba(230, 234, 239, 0.028); /* lumière rasante sur une arête usinée */
+  --ornement-arete: #3b4653;                   /* filet vif d'un bord supérieur, un pas au-dessus de --filet */
+  --ornement-graticule: rgba(230, 234, 239, 0.05); /* trame de graduations de l'instrument */
+  --ornement-halo-accent: rgba(199, 154, 70, 0.17); /* halo laiton d'un résultat clé */
 }
 
 /**
@@ -116,6 +132,13 @@
     --interets-texte: #863525;
     --assurance-texte: #715999;
     --marches-texte: #085491;
+
+    /* Ornement — thème clair CHOISI, pas dérivé. Voir brief §10.2. */
+    --ornement-cartouche: #e7ecf3;
+    --ornement-voile: rgba(255, 255, 255, 0.6);
+    --ornement-arete: #a9b4c1;
+    --ornement-graticule: rgba(20, 24, 28, 0.055);
+    --ornement-halo-accent: rgba(126, 95, 38, 0.14);
   }
 }
 
@@ -147,6 +170,9 @@
   --color-interets-texte: var(--interets-texte);
   --color-assurance-texte: var(--assurance-texte);
   --color-marches-texte: var(--marches-texte);
+
+  --color-ornement-cartouche: var(--ornement-cartouche);
+  --color-ornement-arete: var(--ornement-arete);
 
   /* Trois rôles, trois familles. Voir docs/06-design-system.md §6. */
   --font-titre: var(--font-archivo);
@@ -281,5 +307,112 @@ body {
 
   .ruban-reglette {
     display: flex;
+  }
+}
+
+/* ===========================================================================
+   ORNEMENT — vocabulaire d'instrument (brief §10)
+   ===========================================================================
+   « La rigueur du document et le soin de l'instrument » (brief §2). Ces classes
+   sont le peu de matière que le §10 autorise, posée une seule fois pour être
+   composée et non empilée (§10.5). Trois garde-fous les gouvernent : deux
+   niveaux d'élévation au plus par vue, la profondeur hiérarchise et ne décore
+   pas, et la famille sémantique n'y entre jamais (§10.2, §10.4).
+   =========================================================================== */
+
+/**
+ * Panneau « usiné » : une arête supérieure vive et un voile de lumière rasante
+ * sur les premiers pixels. Lit comme le biseau éclairé d'un boîtier de mesure.
+ * Une seule élévation, aucun flou, aucune ombre portée : sur l'écran de travail
+ * la sobriété reste la règle (§10.1), seul le bord est dessiné.
+ */
+.instrument {
+  background-image: linear-gradient(180deg, var(--ornement-voile), transparent 64px);
+  border-top: 1px solid var(--ornement-arete);
+}
+
+/**
+ * Voile seul, sans toucher à la bordure. Pour les surfaces qui portent déjà leur
+ * propre trait — une carte de famille garde son laiton, son gris ou son tireté,
+ * qui est le signal, pas une décoration (brief §4, jamais la couleur seule).
+ */
+.sheen {
+  background-image: linear-gradient(180deg, var(--ornement-voile), transparent 56px);
+}
+
+/**
+ * Cartouche de bascule : fond posé et trame de graduations, réservé aux moments
+ * où le produit dit quelque chose — l'accueil, un résultat clé. Jamais sous un
+ * montant qu'on lit pour décider. La trame est muette : purement décorative.
+ */
+.cartouche {
+  background-color: var(--ornement-cartouche);
+  background-image:
+    linear-gradient(var(--ornement-graticule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ornement-graticule) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+}
+
+/**
+ * Repères de calibration en coin — les marques d'enregistrement d'un plan
+ * cadastral, en laiton pur. Décoratifs et muets pour le lecteur d'écran.
+ * À poser sur un conteneur `position: relative`.
+ */
+.repere-coins::before,
+.repere-coins::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+}
+.repere-coins::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.repere-coins::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/**
+ * Filet de section : la graduation sous une étiquette, ouverte d'un cran laiton
+ * — le tick d'une réglette. Porte le même rôle que l'accent (liens, curseurs),
+ * donc reste dans la famille autorisée.
+ */
+.filet-section {
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--accent) 0 20px, var(--filet) 20px);
+}
+
+/**
+ * Halo d'un résultat de bascule : un seul niveau d'élévation, le contour net
+ * d'une arête plus un très faible rayonnement laiton dessous. La profondeur
+ * hiérarchise ici le chiffre le plus important de l'écran (§10.4).
+ */
+.halo-bascule {
+  box-shadow:
+    inset 0 1px 0 var(--ornement-arete),
+    0 20px 48px -34px var(--ornement-halo-accent);
+}
+
+/**
+ * Le mouvement respecte `prefers-reduced-motion` partout, et l'écran reste
+ * complet et compréhensible sans lui (§10.3, §10.6.4). Garde globale : aucune
+ * transition de l'interface n'est porteuse d'information seule.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

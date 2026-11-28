@@ -50,7 +50,11 @@ function Indicateur({
     <div
       data-indicateur={cle}
       data-alerte={alerte ? "oui" : "non"}
-      className={`bg-panneau px-3 py-2.5 ${alerte ? "border border-interets" : "border border-filet"}`}
+      className={`px-3 py-2.5 ${
+        alerte
+          ? "border border-interets bg-panneau"
+          : "instrument border border-filet bg-panneau"
+      }`}
     >
       {/*
         Le libellé et la légende montent d'un point sous 1 024 px. Ce n'est pas
@@ -58,6 +62,11 @@ function Indicateur({
         mais la distance de lecture : le même dessin tenu à bout de bras sur un
         écran de six pouces. Le chiffre, lui, ne bouge pas : il est déjà le plus
         gros élément de la carte, et le grossir le ferait déborder.
+
+        REFONTE — l'arête usinée `.instrument` marque le bord supérieur des
+        indicateurs calmes ; une carte en alerte garde au contraire sa brique sur
+        les quatre côtés, parce que c'est elle le signal (brief §4). La couleur
+        ne porte jamais seule : le seuil reste écrit en toutes lettres dessous.
       */}
       <p className="mb-1 flex items-center text-[12px] text-encre-secondaire lg:text-[11px]">
         {libelle}

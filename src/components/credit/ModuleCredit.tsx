@@ -51,19 +51,14 @@ export function ModuleCredit() {
 
   return (
     <div className="min-h-full bg-papier px-6 py-6 text-encre lg:px-8">
-      <header className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-filet pb-3">
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-titre text-[21px] font-bold tracking-[-0.022em]">
-            Votre crédit, échéance par échéance
-          </h1>
-          <p className="text-[12px] text-encre-secondaire">
-            {formatEuros(plan.totalPrincipal)} sur {Math.round(scenario.dureeMois / 12)} ans
+      <header className="mb-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+          <p className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.12em] text-encre-secondaire">
+            Module crédit
+            <span className="font-mono text-[10px] normal-case tracking-normal">
+              Barèmes du {plan.usury.quarter.replace("-T", ", trimestre ")}
+            </span>
           </p>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-[11px] text-encre-secondaire">
-            Barèmes du {plan.usury.quarter.replace("-T", ", trimestre ")}
-          </span>
           <button
             type="button"
             onClick={() => {
@@ -78,6 +73,15 @@ export function ModuleCredit() {
             {copie ? "Lien copié" : "Copier le lien de ce scénario"}
           </button>
         </div>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="font-titre text-[24px] font-bold tracking-[-0.025em] lg:text-[26px]">
+            Votre crédit, échéance par échéance
+          </h1>
+          <p className="font-mono text-[12px] tabular-nums text-encre-secondaire">
+            {formatEuros(plan.totalPrincipal)} sur {Math.round(scenario.dureeMois / 12)} ans
+          </p>
+        </div>
+        <div className="filet-section mt-3 h-px w-full" aria-hidden="true" />
       </header>
 
       <div
@@ -91,7 +95,7 @@ export function ModuleCredit() {
             <div
               data-non-conforme
               role="status"
-              className="border border-l-4 border-interets bg-panneau px-3.5 py-3"
+              className="border-2 border-interets bg-panneau px-3.5 py-3"
             >
               {!plan.hcsf.compliant && (
                 <p className="mb-2 text-[13px] leading-[1.55] last:mb-0">
@@ -130,9 +134,10 @@ export function ModuleCredit() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-5 lg:col-start-2 lg:row-start-2">
-          <section className="border border-filet bg-panneau px-3.5 py-3">
-            <p className="mb-2 text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
+          <section className="instrument border border-filet bg-panneau px-3.5 py-3.5">
+            <p className="mb-2.5 flex items-center gap-2.5 text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
               Répartition de ce que vous verserez
+              <span className="filet-section inline-block h-px grow" aria-hidden="true" />
             </p>
             <Repartition plan={plan} />
           </section>
@@ -141,9 +146,10 @@ export function ModuleCredit() {
 
           <TableauAmortissement plan={plan} annee={annee} onAnnee={setAnneeChoisie} />
 
-          <section className="border-t border-filet pt-3">
-            <p className="mb-1.5 text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
+          <section className="instrument border border-filet bg-panneau px-3.5 py-3.5">
+            <p className="mb-2 flex items-center gap-2.5 text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
               Ce que ce calcul ne dit pas
+              <span className="filet-section inline-block h-px grow" aria-hidden="true" />
             </p>
             <p className="max-w-[88ch] text-[12px] leading-[1.6]">
               Il ignore les frais d&apos;acquisition, la taxe foncière, les charges de copropriété et
@@ -209,7 +215,7 @@ function Repartition({ plan }: { plan: ReturnType<typeof useScenario>["plan"] })
 
   return (
     <>
-      <div className="flex h-8 gap-0.5">
+      <div className="flex h-10 gap-px overflow-hidden">
         {postes.map((p) => (
           <div
             key={p.cle}
