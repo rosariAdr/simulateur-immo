@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Public_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Avertissement } from "@/components/Avertissement";
 import { PiedDePage } from "@/components/PiedDePage";
@@ -7,31 +7,38 @@ import { INDEXABLE } from "@/lib/site";
 import "./globals.css";
 
 /**
- * Trois rôles, trois familles. Voir docs/06-design-system.md §6.
+ * REFONTE DESIGN (consultant taste, worktree isolé) — trois rôles, trois familles.
  *
- * `next/font` télécharge à la compilation et sert les fichiers depuis ce site.
- * Aucune requête n'est émise vers une fonderie distante à l'exécution : c'est
- * ce qui permet de tenir la promesse « aucune donnée personnelle traitée », un
- * appel distant transmettant l'adresse IP de chaque visiteur.
+ * Divergence assumée du dépôt : les familles Archivo / Public Sans / IBM Plex Mono
+ * sont remplacées par Fraunces (titre éditorial à axe optique), Geist (texte et
+ * interface) et Geist Mono (données, montants, tableaux). Geist sort du tirage
+ * `start.mjs deal --axis` pour un produit software ; Fraunces est ajoutée à la
+ * main pour la gravité « instrument de mesure, pas brochure ». Voir AUDIT.md §d.
+ *
+ * `next/font` télécharge à la compilation et sert les fichiers depuis ce site :
+ * aucune requête vers une fonderie distante à l'exécution. La promesse « aucune
+ * donnée personnelle traitée » est tenue, contrairement aux `<link>` Google Fonts
+ * que le kit taste imprime par défaut. Voir AUDIT.md §d.
  */
 
-/** Titres et chiffres marquants. Grotesque variable en graisse et en largeur. */
-const archivo = Archivo({
-  variable: "--font-archivo",
+/** Titres et chiffres marquants. Serif éditoriale à axe optique variable. */
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
   display: "swap",
 });
 
-/** Texte courant et interface. Lignée Franklin Gothic, registre institutionnel. */
-const publicSans = Public_Sans({
-  variable: "--font-public-sans",
+/** Texte courant et interface. Neo-grotesque exacte, sobre, rapide. */
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
 /** Données, montants, tableaux. Chasse fixe, chiffres tabulaires. */
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
@@ -52,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${archivo.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/*

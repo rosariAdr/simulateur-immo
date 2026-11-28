@@ -65,7 +65,7 @@ function Indicateur({
       </p>
       <p
         data-valeur
-        className={`font-titre text-[22px] font-semibold tabular-nums tracking-[-0.01em] ${
+        className={`font-mono text-[22px] font-medium tabular-nums tracking-[-0.01em] ${
           alerte ? "text-interets-texte" : "text-encre"
         }`}
       >

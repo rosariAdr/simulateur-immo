@@ -1,0 +1,64 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f19087801-1280.jpg",
+   "files": [
+    "photo-f19087801-500.jpg",
+    "photo-f19087801-960.jpg",
+    "photo-f19087801-1280.jpg"
+   ],
+   "id": "f19087801",
+   "alt": "Haussmannian apartment building in Paris 047",
+   "by": "Vania Teofilo",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Haussmannian_apartment_building_in_Paris_047.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f140209483-960.jpg",
+   "files": [
+    "photo-f140209483-500.jpg",
+    "photo-f140209483-960.jpg"
+   ],
+   "id": "f140209483",
+   "alt": "Apartment building facing the Eiffel Tower",
+   "by": "Syced",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Apartment_building_facing_the_Eiffel_Tower.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f133209007.jpg",
+   "files": [
+    "photo-f133209007-500.jpg",
+    "photo-f133209007-960.jpg",
+    "photo-f133209007.jpg"
+   ],
+   "id": "f133209007",
+   "alt": "The Paris Apartment style interior",
+   "by": "ZermeenEllen",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Paris_Apartment_style_interior.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f195360286.jpg",
+   "files": [
+    "photo-f195360286-500.jpg",
+    "photo-f195360286-960.jpg",
+    "photo-f195360286.jpg"
+   ],
+   "id": "f195360286",
+   "alt": "Cozy living room with a gray sofa",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cozy_living_room_with_a_gray_sofa.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

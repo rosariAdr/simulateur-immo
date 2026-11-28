@@ -21,102 +21,58 @@
 
 :root {
   /*
-   * CE QUE LE NAVIGATEUR PEINT LUI-MÊME — UI-012
+   * REFONTE TASTE — palette `cool-grey-cobalt` tirée par `start.mjs deal`
+   * (software / fintech). Fond gris froid cassé, encre quasi noire, accent
+   * cobalt. Divergence assumée : le thème par défaut du dépôt est SOMBRE
+   * (ADR-003) ; la refonte impose un thème CLAIR éditorial — « instrument de
+   * mesure » lu comme une feuille d'épreuve. Voir AUDIT.md §d.
    *
-   * Tout n'appartient pas à la feuille de style. La liste déroulée d'un `select`,
-   * la barre de défilement, le remplissage automatique d'un champ : c'est le
-   * navigateur qui les peint, et il choisit sa teinte d'après cette déclaration.
-   *
-   * Sans elle il applique `normal`, c'est-à-dire clair — et l'encre d'un thème
-   * sombre se retrouvait posée sur un fond blanc. Contraste mesuré 1,21:1 sur les
-   * options de la liste « Durée », contre 14,18:1 sur le fond prévu. La couleur
-   * était juste ; c'est le fond qui n'avait jamais été déclaré.
-   *
-   * Elle suit les deux thèmes et n'a pas d'autre réglage : la valeur qui vaut
-   * pour les surfaces vaut pour les contrôles natifs, sinon ils divergent.
+   * CE QUE LE NAVIGATEUR PEINT LUI-MÊME — UI-012. La liste d'un `select`, la
+   * barre de défilement, l'autofill suivent `color-scheme`. En clair, la valeur
+   * `light` est servie telle quelle aux contrôles natifs.
    */
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces et encre — ardoise nocturne */
-  --papier: #161c24;
-  --panneau: #1e2632;
-  --encre: #e6eaef;
-  --encre-secondaire: #a9b3bd;
-  --filet: #2f3945;
-  --filet-grille: #232c36;
-  --survol-fond: #262f3a;
-  --accent: #c79a46;
-  --accent-survol: #dcb267;
+  /* Surfaces et encre — gris froid, cartes blanches pour détacher les chiffres */
+  --papier: #eef0f3;
+  --panneau: #ffffff;
+  --encre: #0b0c0e;
+  --encre-secondaire: #5d6470;
+  --filet: #d4d8e0;
+  --filet-grille: #e4e7ec;
+  --survol-fond: #e2e5ea;
+  --accent: #1f2de6;
+  --accent-survol: #1721a8;
+
+  /* Panneau encré — bandeau de clôture et hero sombre (jetons inverses) */
+  --encre-panneau: #0b0c0e;
+  --encre-panneau-surface: #17181a;
+  --encre-panneau-encre: #eef0f3;
+  --encre-panneau-secondaire: #9a9ea6;
 
   /* États */
-  --erreur-fond: #2a1f1c;
-  --desactive-encre: #6b757f;
-  --desactive-filet: #2a333d;
+  --erreur-fond: #fbe9e4;
+  --desactive-encre: #9aa0aa;
+  --desactive-filet: #dfe2e8;
 
   /* Pédagogie — la pastille « i » et sa bulle */
-  --infobulle-fond: #2e2718;
-  --infobulle-filet: #6b5a2e;
-  --pastille-filet: #8a7238;
+  --infobulle-fond: #e7e9fd;
+  --infobulle-filet: #b9bdf4;
+  --pastille-filet: #8f95e8;
 
-  /* Couleurs sémantiques — remplissage des formes, contraste >= 3:1 */
-  --capital: #46a37f;
-  --interets: #ae523f;
-  --assurance: #a581c6;
-  --marches: #2170b0;
+  /* Couleurs sémantiques — SENS FIXE (ADR-021), jamais ornement. Valeurs
+     validées pour fond clair : capital vert, intérêts brique, assurance violet,
+     marchés bleu. Conservées à l'identique à travers la refonte. */
+  --capital: #207e5d;
+  --interets: #863525;
+  --assurance: #846cad;
+  --marches: #085491;
 
-  /**
-   * Variantes texte — contraste >= 4,5:1.
-   *
-   * Ne JAMAIS employer les précédentes pour porter du texte. Sur fond sombre,
-   * forcer les quatre remplissages à tenir 4,5:1 les tasse dans une bande de
-   * clarté si étroite que l'assurance et les marchés deviennent indiscernables
-   * — ΔE 14,4 en vision normale, sous le plancher de 15. Vérifié par recherche
-   * exhaustive : aucun quadruplet ne satisfait les deux rôles à la fois.
-   */
-  --capital-texte: #46a37f;
-  --interets-texte: #c46c5a;
-  --assurance-texte: #a581c6;
-  --marches-texte: #4d87c7;
-}
-
-/**
- * Thème clair — CHOISI, pas dérivé. Chaque valeur est un pas distinct, validé
- * contre la surface claire. Une inversion automatique casserait la séparation
- * entre l'assurance et les marchés.
- */
-@media (prefers-color-scheme: light) {
-  :root {
-    /* Les contrôles natifs suivent le thème. Voir UI-012, plus haut. */
-    color-scheme: light;
-
-    --papier: #dfe5ed;
-    --panneau: #eef2f7;
-    --encre: #14181c;
-    --encre-secondaire: #4a555f;
-    --filet: #b9c2cd;
-    --filet-grille: #ccd4de;
-    --survol-fond: #d5dce6;
-    --accent: #7e5f26;
-    --accent-survol: #5f4718;
-
-    --erreur-fond: #efe0db;
-    --desactive-encre: #8b949d;
-    --desactive-filet: #cbd3dd;
-
-    --infobulle-fond: #f2e7ca;
-    --infobulle-filet: #d9c48c;
-    --pastille-filet: #a58a4e;
-
-    --capital: #207e5d;
-    --interets: #863525;
-    --assurance: #846cad;
-    --marches: #085491;
-
-    --capital-texte: #007453;
-    --interets-texte: #863525;
-    --assurance-texte: #715999;
-    --marches-texte: #085491;
-  }
+  /* Variantes texte — contraste >= 4,5:1 sur fond clair. */
+  --capital-texte: #007453;
+  --interets-texte: #863525;
+  --assurance-texte: #715999;
+  --marches-texte: #085491;
 }
 
 @theme inline {
@@ -148,16 +104,85 @@
   --color-assurance-texte: var(--assurance-texte);
   --color-marches-texte: var(--marches-texte);
 
-  /* Trois rôles, trois familles. Voir docs/06-design-system.md §6. */
-  --font-titre: var(--font-archivo);
-  --font-sans: var(--font-public-sans);
-  --font-mono: var(--font-plex-mono);
+  --color-encre-panneau: var(--encre-panneau);
+  --color-encre-panneau-surface: var(--encre-panneau-surface);
+  --color-encre-panneau-encre: var(--encre-panneau-encre);
+  --color-encre-panneau-secondaire: var(--encre-panneau-secondaire);
+
+  /* Trois rôles, trois familles — refonte taste. Voir AUDIT.md §d. */
+  --font-titre: var(--font-fraunces);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--papier);
   color: var(--encre);
-  font-family: var(--font-public-sans), system-ui, sans-serif;
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   COUCHE MOUVEMENT — refonte taste
+   Entrée du hero au chargement, survol des cartes et photos, un moment animé.
+   Tout se repose sous `prefers-reduced-motion`. Voir AUDIT.md §b et §d.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Entrée du hero : les enfants directs de [data-enter] montent une fois. */
+[data-enter] > * {
+  animation: taste-enter 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+[data-enter] > *:nth-child(2) { animation-delay: 0.07s; }
+[data-enter] > *:nth-child(3) { animation-delay: 0.14s; }
+[data-enter] > *:nth-child(4) { animation-delay: 0.21s; }
+[data-enter] > *:nth-child(5) { animation-delay: 0.28s; }
+[data-enter] > *:nth-child(6) { animation-delay: 0.35s; }
+
+@keyframes taste-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Carte qui se lie : lève de 2px, le filet devient accent. */
+.lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -16px rgb(11 12 14 / 0.35);
+}
+
+/* Photo dans son cadre : zoom 1.03 au survol, jamais de débordement. */
+.cadre-photo { overflow: hidden; }
+.cadre-photo img {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+.cadre-photo:hover img,
+a:hover .cadre-photo img { transform: scale(1.03); }
+
+/* Bouton : pas au survol, pression au clic. */
+.bouton-taste { transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease; }
+.bouton-taste:hover { transform: translateY(-1px); }
+.bouton-taste:active { transform: translateY(0); }
+
+/* Soulignement qui se trace. */
+.souligne-trace {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+.souligne-trace:hover { background-size: 100% 1.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] > *,
+  .lift,
+  .cadre-photo img,
+  .bouton-taste,
+  .souligne-trace,
+  .moment-chiffre { animation: none !important; transition: none !important; }
+  .souligne-trace { background-size: 100% 1.5px; }
 }
 
 /**

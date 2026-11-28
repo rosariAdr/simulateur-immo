@@ -50,34 +50,34 @@ export function ModuleCredit() {
   const annee = Math.min(Math.max(anneeChoisie ?? anneeBascule, 1), Math.max(dernier, 1));
 
   return (
-    <div className="min-h-full bg-papier px-6 py-6 text-encre lg:px-8">
-      <header className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-filet pb-3">
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-titre text-[21px] font-bold tracking-[-0.022em]">
-            Votre crédit, échéance par échéance
+    <div className="min-h-full bg-papier px-6 py-8 text-encre lg:px-8 lg:py-10">
+      <header
+        data-enter
+        className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-filet pb-5"
+      >
+        <div className="max-w-[46ch]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">Module crédit</p>
+          <h1 className="mt-2 font-titre text-[30px] font-medium leading-[1.06] tracking-[-0.022em] lg:text-[38px]">
+            Votre crédit, échéance par échéance.
           </h1>
-          <p className="text-[12px] text-encre-secondaire">
-            {formatEuros(plan.totalPrincipal)} sur {Math.round(scenario.dureeMois / 12)} ans
+          <p className="mt-2 text-[13px] text-encre-secondaire">
+            {formatEuros(plan.totalPrincipal)} sur {Math.round(scenario.dureeMois / 12)} ans · barèmes
+            du {plan.usury.quarter.replace("-T", ", trimestre ")}
           </p>
         </div>
-        <div className="flex items-center gap-4">
-          <span className="text-[11px] text-encre-secondaire">
-            Barèmes du {plan.usury.quarter.replace("-T", ", trimestre ")}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              void navigator.clipboard?.writeText(window.location.href);
-              setCopie(true);
-              window.setTimeout(() => setCopie(false), 2200);
-            }}
-            className="border border-accent px-2.5 py-1 text-[12px] text-accent transition-colors
-                       hover:bg-survol-fond focus-visible:outline focus-visible:outline-2
-                       focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {copie ? "Lien copié" : "Copier le lien de ce scénario"}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            void navigator.clipboard?.writeText(window.location.href);
+            setCopie(true);
+            window.setTimeout(() => setCopie(false), 2200);
+          }}
+          className="bouton-taste shrink-0 border border-accent px-3.5 py-2 text-[13px] text-accent
+                     hover:bg-survol-fond focus-visible:outline focus-visible:outline-2
+                     focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {copie ? "Lien copié" : "Copier le lien de ce scénario"}
+        </button>
       </header>
 
       <div
