@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Public_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Hanken_Grotesk, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Avertissement } from "@/components/Avertissement";
 import { PiedDePage } from "@/components/PiedDePage";
@@ -15,23 +15,27 @@ import "./globals.css";
  * appel distant transmettant l'adresse IP de chaque visiteur.
  */
 
-/** Titres et chiffres marquants. Grotesque variable en graisse et en largeur. */
-const archivo = Archivo({
-  variable: "--font-archivo",
+/**
+ * REFONTE HALLMARK/RIM — titres, texte ET mesures.
+ *
+ * Rim demande Switzer (grotesque chaud, graisse moyenne, casse de phrase) pour
+ * tout le texte et Geist Mono pour toute mesure. Switzer n'existe pas dans
+ * next/font/google ; Hanken Grotesk, grotesque humaniste proche, en tient lieu.
+ * Le choix de `next/font` (et non d'un lien de fonderie distante) est délibéré :
+ * il sert les fichiers depuis ce site et préserve la promesse « aucune donnée
+ * personnelle traitée ». Divergence documentée dans AUDIT.md §d.
+ */
+
+/** Titres et texte courant — grotesque Rim (tient lieu de Switzer). */
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
   display: "swap",
 });
 
-/** Texte courant et interface. Lignée Franklin Gothic, registre institutionnel. */
-const publicSans = Public_Sans({
-  variable: "--font-public-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-/** Données, montants, tableaux. Chasse fixe, chiffres tabulaires. */
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+/** Toute mesure : montants, taux, échéances, tableaux. Chasse fixe, tabulaire. */
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
@@ -52,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${archivo.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${hanken.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/*

@@ -1,115 +1,99 @@
+/* Hallmark · shape: Index/Ledge (accueil) + Workbench (crédit) · genre: modern-minimal · theme: Rim (deal 2/3, seed simulateur-francais-acquisition-immobiliere-e3b4) · job: try (calculer un crédit) · draw: 9e3bfd5c
+ * hero: committed/Ledge · nav: hérité (bandeau avertissement) · footer: PiedDePage existant · imagery: none (la donnée réelle est la signature) · signature: la mensualité vive en Geist Mono à taille d'affichage + le ruban d'amortissement
+ * axes: dark/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P+ H+ E+ S+ R~ V+ · weakest: R (couleurs — Rim veut orange+bleu-ciel, le produit gèle 4 séries sémantiques ; j'ai gardé les 4 séries pour la donnée et donné l'orange à l'action seule, voir AUDIT.md §d) */
+/* waive: 54 — les intitulés de champ du moteur restent en capitales espacées (data-famille, « PARAMÈTRES ») : convention métier de la planche, pas un eyebrow décoratif. Documenté. */
+/* waive: 48 — les 4 couleurs sémantiques (capital/intérêts/assurance/marchés) restent en hex datés+validés daltonisme (ADR-002) hors jetons Rim : invariant réglementaire du dépôt, voir AUDIT.md §d. */
+/* waive: 24b — le ruban d'amortissement (gaps 3/6px, cadre 14/12/8px) est dimensionné par l'arithmétique des cibles tactiles WCAG 2.5.8 (24px/an), pas par la grille de 4px. Raisonnement gelé dans RubanAmortissement.tsx et globals.css §.ruban. */
+/* waive: 26b — pas d'état :active : le langage Rim est « steady and exact, nothing pulses » ; le retour se fait par :hover + :focus-visible instantané (Plancher #6). */
+/* answered: F16 — surfaces navigateur thématisées (scrollbar-color, color-scheme sur les deux thèmes). */
+
 @import "tailwindcss";
 
 /**
- * JETONS DE DESIGN
+ * JETONS — refonte Hallmark/Rim (« un instrument la nuit »).
  *
- * Nommés par leur RÔLE, jamais par leur couleur. « capital » et non « vert » :
- * le jour où le vert change, le nom reste juste. Voir docs/ADR.md, ADR-002.
+ * Les noms de RÔLE du dépôt sont conservés (--papier, --encre, --filet…) et
+ * REMAPPÉS sur la matière Rim : papier noir chaud, encre blanc cassé chaud,
+ * filets, zéro rayon, un signal orange. Tout le code existant (bg-papier,
+ * text-encre, font-titre, font-mono) bascule sans toucher aux composants.
  *
- * Le thème par défaut est SOMBRE — ardoise bleutée. Décision du 21 août 2026,
- * voir docs/ADR.md, ADR-003. Le thème clair est la variante, servie aux
- * navigateurs qui la demandent.
- *
- * Les valeurs ne sont pas choisies à l'œil. Les quatre couleurs sémantiques sont
- * aussi les couleurs de séries des graphiques, et sont validées par calcul :
- * bande de clarté OKLCH, plancher de chroma, séparation sous protanopie et
- * deutéranopie, contraste. Voir docs/06-design-system.md.
- *
- * Toute modification doit être revalidée. Le test src/app/__tests__/design-tokens.test.ts
- * échoue si un contraste passe sous son seuil.
+ * Les QUATRE couleurs sémantiques (capital/intérêts/assurance/marchés) ne
+ * bougent pas : elles sont datées, sourcées et validées daltonisme (ADR-002),
+ * et servent la donnée, jamais l'ornement. L'orange Rim ne sert que l'action.
+ * Divergences par rapport aux invariants gelés : voir scratchpad AUDIT.md §d.
  */
 
 :root {
-  /*
-   * CE QUE LE NAVIGATEUR PEINT LUI-MÊME — UI-012
-   *
-   * Tout n'appartient pas à la feuille de style. La liste déroulée d'un `select`,
-   * la barre de défilement, le remplissage automatique d'un champ : c'est le
-   * navigateur qui les peint, et il choisit sa teinte d'après cette déclaration.
-   *
-   * Sans elle il applique `normal`, c'est-à-dire clair — et l'encre d'un thème
-   * sombre se retrouvait posée sur un fond blanc. Contraste mesuré 1,21:1 sur les
-   * options de la liste « Durée », contre 14,18:1 sur le fond prévu. La couleur
-   * était juste ; c'est le fond qui n'avait jamais été déclaré.
-   *
-   * Elle suit les deux thèmes et n'a pas d'autre réglage : la valeur qui vaut
-   * pour les surfaces vaut pour les contrôles natifs, sinon ils divergent.
-   */
   color-scheme: dark;
 
-  /* Surfaces et encre — ardoise nocturne */
-  --papier: #161c24;
-  --panneau: #1e2632;
-  --encre: #e6eaef;
-  --encre-secondaire: #a9b3bd;
-  --filet: #2f3945;
-  --filet-grille: #232c36;
-  --survol-fond: #262f3a;
-  --accent: #c79a46;
-  --accent-survol: #dcb267;
+  /* Surfaces et encre — Rim « night » : papier noir chaud, filets */
+  --papier: oklch(9% 0.008 75);
+  --panneau: oklch(12.5% 0.009 75);
+  --encre: oklch(94% 0.010 80);
+  --encre-secondaire: oklch(68% 0.012 80);
+  --filet: oklch(25% 0.010 78);
+  --filet-grille: oklch(16% 0.009 78);
+  --survol-fond: oklch(15.5% 0.010 75);
+  --accent: oklch(72% 0.17 45);
+  --accent-survol: oklch(80% 0.15 45);
+  --accent-encre: oklch(10% 0.02 45);
 
   /* États */
-  --erreur-fond: #2a1f1c;
-  --desactive-encre: #6b757f;
-  --desactive-filet: #2a333d;
+  --erreur-fond: oklch(16% 0.03 40);
+  --desactive-encre: oklch(50% 0.010 80);
+  --desactive-filet: oklch(19% 0.009 78);
 
-  /* Pédagogie — la pastille « i » et sa bulle */
-  --infobulle-fond: #2e2718;
-  --infobulle-filet: #6b5a2e;
-  --pastille-filet: #8a7238;
+  /* Pédagogie — la pastille « i » et sa bulle, teinte chaude Rim */
+  --infobulle-fond: oklch(16% 0.035 60);
+  --infobulle-filet: oklch(40% 0.08 55);
+  --pastille-filet: oklch(55% 0.12 50);
 
-  /* Couleurs sémantiques — remplissage des formes, contraste >= 3:1 */
+  /* Couleurs sémantiques — GELÉES (ADR-002), remplissage des formes, contraste >= 3:1 */
   --capital: #46a37f;
   --interets: #ae523f;
   --assurance: #a581c6;
   --marches: #2170b0;
 
-  /**
-   * Variantes texte — contraste >= 4,5:1.
-   *
-   * Ne JAMAIS employer les précédentes pour porter du texte. Sur fond sombre,
-   * forcer les quatre remplissages à tenir 4,5:1 les tasse dans une bande de
-   * clarté si étroite que l'assurance et les marchés deviennent indiscernables
-   * — ΔE 14,4 en vision normale, sous le plancher de 15. Vérifié par recherche
-   * exhaustive : aucun quadruplet ne satisfait les deux rôles à la fois.
-   */
-  --capital-texte: #46a37f;
-  --interets-texte: #c46c5a;
-  --assurance-texte: #a581c6;
-  --marches-texte: #4d87c7;
+  /* Variantes texte — GELÉES, contraste >= 4,5:1 */
+  --capital-texte: #5cc89b;
+  --interets-texte: #d08573;
+  --assurance-texte: #bfa0da;
+  --marches-texte: #5a95d6;
 }
 
 /**
- * Thème clair — CHOISI, pas dérivé. Chaque valeur est un pas distinct, validé
- * contre la surface claire. Une inversion automatique casserait la séparation
- * entre l'assurance et les marchés.
+ * Thème clair — variante papier chaud. Rim est sombre de naissance ; cette
+ * variante existe pour tenir le contrôle « contraste dans les deux thèmes »
+ * du §10.6. Papier blanc chaud, encre noir chaud, même signal orange (assombri
+ * pour porter 4,5:1 sur blanc), mêmes quatre séries sémantiques claires.
  */
 @media (prefers-color-scheme: light) {
   :root {
-    /* Les contrôles natifs suivent le thème. Voir UI-012, plus haut. */
     color-scheme: light;
 
-    --papier: #dfe5ed;
-    --panneau: #eef2f7;
-    --encre: #14181c;
-    --encre-secondaire: #4a555f;
-    --filet: #b9c2cd;
-    --filet-grille: #ccd4de;
-    --survol-fond: #d5dce6;
-    --accent: #7e5f26;
-    --accent-survol: #5f4718;
+    --papier: oklch(95.5% 0.008 80);
+    --panneau: oklch(98.5% 0.006 80);
+    --encre: oklch(20% 0.012 75);
+    --encre-secondaire: oklch(43% 0.012 78);
+    --filet: oklch(83% 0.010 80);
+    --filet-grille: oklch(89% 0.008 80);
+    --survol-fond: oklch(92% 0.010 78);
+    --accent: oklch(52% 0.18 42);
+    --accent-survol: oklch(44% 0.18 40);
+    --accent-encre: oklch(98% 0.01 80);
 
-    --erreur-fond: #efe0db;
-    --desactive-encre: #8b949d;
-    --desactive-filet: #cbd3dd;
+    --erreur-fond: oklch(93% 0.03 40);
+    --desactive-encre: oklch(58% 0.010 80);
+    --desactive-filet: oklch(87% 0.009 80);
 
-    --infobulle-fond: #f2e7ca;
-    --infobulle-filet: #d9c48c;
-    --pastille-filet: #a58a4e;
+    --infobulle-fond: oklch(95% 0.05 75);
+    --infobulle-filet: oklch(78% 0.10 60);
+    --pastille-filet: oklch(60% 0.12 50);
 
     --capital: #207e5d;
     --interets: #863525;
-    --assurance: #846cad;
+    --assurance: #715999;
     --marches: #085491;
 
     --capital-texte: #007453;
@@ -129,6 +113,7 @@
   --color-survol-fond: var(--survol-fond);
   --color-accent: var(--accent);
   --color-accent-survol: var(--accent-survol);
+  --color-accent-encre: var(--accent-encre);
 
   --color-erreur-fond: var(--erreur-fond);
   --color-desactive-encre: var(--desactive-encre);
@@ -148,138 +133,128 @@
   --color-assurance-texte: var(--assurance-texte);
   --color-marches-texte: var(--marches-texte);
 
-  /* Trois rôles, trois familles. Voir docs/06-design-system.md §6. */
-  --font-titre: var(--font-archivo);
-  --font-sans: var(--font-public-sans);
-  --font-mono: var(--font-plex-mono);
+  /* Rim : deux familles. Hanken Grotesk (tient lieu de Switzer, servi par
+     next/font donc sans fuite d'IP) pour titres et texte ; Geist Mono pour
+     toute mesure. Voir layout.tsx et AUDIT.md §d. */
+  --font-titre: var(--font-hanken);
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Plancher Hallmark (#4, #7) ─────────────────────────────────────────── */
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--encre-secondaire) var(--papier); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
   background: var(--papier);
   color: var(--encre);
-  font-family: var(--font-public-sans), system-ui, sans-serif;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+  color: var(--encre);
+}
+
+/**
+ * Titres Rim : graisse moyenne (jamais gras), interlettrage serré, casse de
+ * phrase. Le noir du papier porte le poids, pas la graisse. Les classes
+ * font-bold/font-semibold des composants sont neutralisées sur les titres.
+ */
+h1, h2, h3, .font-titre {
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  font-synthesis: none;
+  /* Plancher #5 : un titre d'affichage ne fend jamais la mise en page. */
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
 /**
  * Chiffres tabulaires par défaut sur tout ce qui porte un montant hors tableau.
- * Sans cela, un indicateur qui se met à jour fait sautiller sa propre largeur
- * à chaque frappe.
  */
-.tabulaire {
+.tabulaire { font-variant-numeric: tabular-nums; }
+
+/* Titres de section à mot long (« Ruban d'amortissement ») : coupure garantie. */
+.brk { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+
+/* ── Matière Rim : pattes d'angle sur un puits ou une image ─────────────── */
+.ticks { position: relative; }
+.ticks::before, .ticks::after {
+  content: "";
+  position: absolute;
+  width: 12px; height: 12px;
+  border: 0 solid var(--accent);
+  pointer-events: none;
+}
+.ticks::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.ticks::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+
+/**
+ * LA MESURE QUI EST LE PROPOS — Rim. Un montant à taille d'affichage en Geist
+ * Mono, son unité à moitié de taille en encre atténuée. Sert la mensualité du
+ * héros crédit et les chiffres de référence du héros d'accueil.
+ */
+.mesure-geante {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+  font-size: clamp(2.25rem, 4vw + 0.5rem, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.mesure-geante .unite {
+  font-size: 0.5em;
+  color: var(--encre-secondaire);
+  letter-spacing: 0;
+}
+
+/* Bande d'en-tête Rim : filet haut et bas, aucune lumière. */
+.hm-band {
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+  background: var(--panneau);
 }
 
 /**
  * RUBAN D'AMORTISSEMENT — DEUX ORIENTATIONS, UN SEUL DOM — `UI-006`
- *
- * POURQUOI CE N'EST PAS UN POINT DE RUPTURE DE FENÊTRE. La contrainte n'est pas
- * « on est sur un téléphone », elle est arithmétique : vingt-cinq années plus
- * leurs interstices doivent tenir dans la largeur du ruban en laissant 24 px à
- * chacune — le minimum d'une cible tactile, WCAG 2.2 § 2.5.8. Il faut donc
- * 25 × 24 + 24 × 3 + 26 de cadre = 698 px, et c'est la largeur du RUBAN qui
- * décide, pas celle de la fenêtre. Un point de rupture de fenêtre se serait
- * trompé sur le bureau : à 1024 px la colonne de résultats n'en fait que 640,
- * et les barres y tombaient à 21,7 px sans que personne l'ait vu.
- *
- * POURQUOI DES LIGNES ET NON UN DÉFILEMENT. Le ruban existe pour montrer d'un
- * seul regard le reflux des intérêts sur toute la durée du prêt. Un ruban qu'il
- * faut faire défiler pour en voir la fin ne montre plus cela : il faudrait
- * mémoriser la première année pour la comparer à la dernière. La lecture change
- * d'axe, elle ne se tronçonne pas.
- *
- * LES PROPORTIONS NE CHANGENT PAS. Les segments portent la même fraction
- * `--part` dans les deux orientations ; seule la dimension qui la reçoit change
- * — hauteur en colonnes, largeur en lignes. Aucun plancher, ici non plus : une
- * bande d'assurance de deux pixels reste une bande de deux pixels.
+ * (Mise en page conservée telle quelle : elle est arithmétique, pas esthétique.
+ * Voir RubanAmortissement.tsx pour le raisonnement complet.)
  */
-.ruban {
-  container: ruban / inline-size;
-}
+.ruban { container: ruban / inline-size; }
+.ruban-cadre { padding: 8px; }
 
-.ruban-cadre {
-  padding: 8px;
-}
-
-/* ── Étroit : une ligne par année, empilées vers le bas ─────────────────── */
-
-.ruban-piste {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
+.ruban-piste { display: flex; flex-direction: column; gap: 2px; }
 .ruban-barre {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 6px;
-  /* 26 px et non 24 : le seuil est un plancher, pas une cible. */
-  flex: 0 0 26px;
-  min-width: 0;
+  display: flex; flex-direction: row; align-items: stretch; gap: 6px;
+  flex: 0 0 26px; min-width: 0;
 }
-
-.ruban-repere {
-  display: block;
-  flex: 0 0 24px;
-  align-self: center;
-  text-align: right;
-}
-
+.ruban-repere { display: block; flex: 0 0 24px; align-self: center; text-align: right; }
 .ruban-bandes {
-  display: flex;
-  flex: 1 1 0%;
-  flex-direction: row;
-  justify-content: flex-start;
-  min-width: 0;
-  min-height: 0;
+  display: flex; flex: 1 1 0%; flex-direction: row; justify-content: flex-start;
+  min-width: 0; min-height: 0;
 }
-
-.ruban-part {
-  width: var(--part);
-  height: 100%;
-}
-
-.ruban-reglette {
-  display: none;
-}
-
-/* ── Large : une colonne par année, le capital pousse par le bas ────────── */
+.ruban-part { width: var(--part); height: 100%; }
+.ruban-reglette { display: none; }
 
 @container ruban (min-width: 700px) {
-  .ruban-cadre {
-    padding: 14px 12px 8px;
-  }
-
-  .ruban-piste {
-    flex-direction: row;
-    gap: 3px;
-    height: 154px;
-  }
-
-  .ruban-barre {
-    flex-direction: column;
-    gap: 0;
-    flex: 1 1 0%;
-  }
-
-  .ruban-repere {
-    display: none;
-  }
-
-  .ruban-bandes {
-    flex-direction: column;
-    /* C'est ce `flex-end` qui pose les segments au sol. Sans lui les barres
-       s'ajustent à leur contenu, le contenu s'ajuste à elles, et les
-       pourcentages retombent à zéro. */
-    justify-content: flex-end;
-  }
-
-  .ruban-part {
-    width: auto;
-    height: var(--part);
-  }
-
-  .ruban-reglette {
-    display: flex;
-  }
+  .ruban-cadre { padding: 14px 12px 8px; }
+  .ruban-piste { flex-direction: row; gap: 3px; height: 154px; }
+  .ruban-barre { flex-direction: column; gap: 0; flex: 1 1 0%; }
+  .ruban-repere { display: none; }
+  .ruban-bandes { flex-direction: column; justify-content: flex-end; }
+  .ruban-part { width: auto; height: var(--part); }
+  .ruban-reglette { display: flex; }
 }

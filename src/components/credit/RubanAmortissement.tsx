@@ -85,7 +85,7 @@ export function RubanAmortissement({ plan, annee, onAnnee }: Props) {
   return (
     <section aria-labelledby="titre-ruban">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="titre-ruban" className="flex items-center font-titre text-[15px] font-semibold">
+        <h2 id="titre-ruban" className="flex items-center font-titre text-[15px] font-semibold break-words min-w-0">
           Ruban d&apos;amortissement
           {/* Le mot qui donne son nom au graphique n'était expliqué nulle part. */}
           <Pastille entree={GLOSSAIRE.amortissement} />

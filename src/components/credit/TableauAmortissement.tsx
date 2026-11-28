@@ -52,7 +52,7 @@ export function TableauAmortissement({ plan, annee, onAnnee }: Props) {
   return (
     <section aria-labelledby="titre-tableau">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="titre-tableau" className="font-titre text-[15px] font-semibold">
+        <h2 id="titre-tableau" className="font-titre text-[15px] font-semibold break-words min-w-0">
           Tableau d&apos;amortissement
         </h2>
         <div role="radiogroup" aria-label="Granularité du tableau" className="flex border border-filet">

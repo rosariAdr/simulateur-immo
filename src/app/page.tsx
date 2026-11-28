@@ -11,27 +11,26 @@ export const metadata: Metadata = {
 };
 
 /**
- * PAGE D'ACCUEIL — `/`
+ * PAGE D'ACCUEIL — `/` · REFONTE HALLMARK/RIM
  *
  * Elle a un seul travail : qu'un inconnu comprenne en trois phrases ce que fait
  * le site, voie la taxonomie des paramètres — l'apport pédagogique central,
- * docs/CONTEXT.md §3 — et arrive sur `/credit`. Critère de sortie de la v0.1,
- * voir docs/RELEASES.md §1.
+ * docs/CONTEXT.md §3 — et arrive sur `/credit`.
  *
- * Composant serveur, prérendu statique : elle ne lit ni l'URL ni le navigateur,
- * et n'a donc aucune raison de retomber en rendu dynamique.
+ * La refonte Rim traite le produit pour ce qu'il est — un instrument de mesure.
+ * Le héros s'ouvre sur un ruban de chiffres RÉELS (fixture `01-achat-modeste`,
+ * voir fixtures/PLANCHE-DESIGN.md), montés en Geist Mono à taille d'affichage,
+ * séparés de filets : la thèse « chiffres alignés » se voit avant de se lire.
  *
- * Elle dit aussi ce qui n'existe pas. La plupart des modules sont annoncés et
- * non livrés ; les présenter comme cliquables serait la première promesse tenue
- * de travers d'un produit dont l'argument est l'honnêteté du calcul. Le compte
- * exact ne s'écrit nulle part en prose — il se déduit de `MODULES`, voir
- * `UI-014` et la garde « le décompte annoncé est celui des cartes affichées ».
+ * Contraintes vérifiées (tests/e2e/accueil.spec.ts) tenues telles quelles :
+ * un seul `h1` contenant « explique » ; aucun lien du `main` hors des trois
+ * routes ouvertes ; les cartes `data-famille` / `data-module` inchangées.
  */
 export default function PageAccueil() {
   return (
-    <main className="min-h-full bg-papier text-encre">
+    <main className="bg-papier text-encre">
+      <These />
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-        <These />
         <Taxonomie />
         <Modules />
         <SansCompte />
@@ -43,41 +42,96 @@ export default function PageAccueil() {
 
 /* -------------------------------------------------------------------------- */
 
-/** L'annonce. Trois phrases, pas quatre, et un lien qui mène au calcul. */
+/**
+ * CHIFFRES DE RÉFÉRENCE — la signature du héros.
+ *
+ * Sorties réelles du moteur pour la fixture `01-achat-modeste` (180 000 € à
+ * 3,20 % sur 240 mois), reproduites depuis fixtures/PLANCHE-DESIGN.md. Ce ne
+ * sont pas des valeurs réglementaires ni des chiffres inventés : c'est un
+ * exemple, nommé comme tel, qui montre la grille d'alignement du produit.
+ */
+const REFERENCE = [
+  { valeur: "1 061,39", unite: "€", legende: "première mensualité" },
+  { valeur: "77 884,62", unite: "€", legende: "coût du crédit" },
+  { valeur: "3,96", unite: "%", legende: "TAEG" },
+  { valeur: "240", unite: "", legende: "échéances" },
+] as const;
+
+/** L'annonce. Un héros Rim « ledge » : titre, une phrase, l'action, la preuve. */
 function These() {
   return (
-    <header className="border-b border-filet py-12 lg:py-14">
-      <h1 className="max-w-[22ch] font-titre text-[34px] font-bold leading-[1.12] tracking-[-0.028em] lg:text-[46px]">
-        Un simulateur qui explique d&apos;où viennent ses chiffres.
-      </h1>
+    <header className="hm-band">
+      <div className="mx-auto max-w-[1240px] px-6 pb-11 pt-12 lg:px-10 lg:pb-14 lg:pt-16">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div>
+            <h1 className="font-titre max-w-[16ch] text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-encre lg:text-[58px]">
+              Un simulateur qui explique ses chiffres.
+            </h1>
+            <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <Link
+                href="/credit"
+                data-vers-credit
+                className="inline-flex items-center bg-accent px-5 py-2.5 text-[14px]
+                           font-medium text-accent-encre transition-colors hover:bg-accent-survol
+                           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+                           focus-visible:outline-accent"
+              >
+                Calculer un crédit
+              </Link>
+              <Link
+                href="/comparaison"
+                className="inline-flex items-center gap-2 border border-filet px-5 py-2.5 text-[14px]
+                           text-encre transition-colors hover:bg-survol-fond
+                           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+                           focus-visible:outline-accent"
+              >
+                Acheter ou louer
+              </Link>
+              <p className="text-[13px] text-encre-secondaire">Deux minutes, six paramètres.</p>
+            </div>
+          </div>
 
-      <p className="mt-5 max-w-[62ch] text-[16px] leading-[1.6] lg:text-[17px]">
-        Ce site calcule une acquisition immobilière — crédit, frais, aides, comparaison avec la
-        location, remboursements anticipés — et explique chaque paramètre à l&apos;endroit où il
-        apparaît.
-      </p>
-      <p className="mt-3 max-w-[62ch] text-[16px] leading-[1.6] lg:text-[17px]">
-        Il distingue partout ce qui se négocie, ce qui dépend de votre projet, et ce que la
-        réglementation impose.
-      </p>
-      <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.6] text-encre-secondaire">
-        Il ne recommande rien : il calcule des scénarios à partir des hypothèses que vous posez, et
-        vous décidez.
-      </p>
+          <div className="max-w-[46ch] self-end">
+            <p className="text-[16px] leading-[1.55] text-encre-secondaire lg:text-[17px]">
+              Ce site réunit tous les calculs d&apos;une acquisition —{" "}
+              <span className="text-encre">crédit, frais, aides, comparaison avec la location</span>{" "}
+              — et explique chaque paramètre à l&apos;endroit où il apparaît.
+            </p>
+            <p className="mt-3 text-[14px] leading-[1.55] text-encre-secondaire">
+              Il distingue partout ce qui se négocie, ce qui dépend de votre projet et ce que la
+              réglementation impose. Il ne recommande rien : vous posez les hypothèses, vous décidez.
+            </p>
+          </div>
+        </div>
+      </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Link
-          href="/credit"
-          data-vers-credit
-          className="inline-flex items-center gap-2 border border-accent px-5 py-2.5 text-[14px]
-                     text-accent transition-colors hover:bg-survol-fond hover:text-accent-survol
-                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-                     focus-visible:outline-accent"
-        >
-          Calculer un crédit
-          <span aria-hidden="true">→</span>
-        </Link>
-        <p className="text-[13px] text-encre-secondaire">Deux minutes, six paramètres.</p>
+      {/* Le ruban de chiffres réels : la signature. Filets verticaux, mono à
+          taille d'affichage, l'unité à moitié de taille en encre atténuée. */}
+      <div className="border-t border-filet bg-papier">
+        <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
+          <p className="pt-4 text-[12px] text-encre-secondaire">
+            Exemple de référence — un achat modeste, 180&nbsp;000&nbsp;€ empruntés sur 20&nbsp;ans,
+            tel que le moteur le calcule.
+          </p>
+          <dl className="grid grid-cols-2 pb-7 pt-4 lg:grid-cols-4">
+            {REFERENCE.map((r, i) => (
+              <div
+                key={r.legende}
+                className={`py-3 lg:py-1 ${
+                  i > 0 ? "lg:border-l lg:border-filet lg:pl-7" : "lg:pr-7"
+                }`}
+              >
+                <dd className="font-mono text-[32px] font-medium leading-none tracking-[-0.03em] text-encre tabular-nums lg:text-[38px]">
+                  {r.valeur}
+                  {r.unite && (
+                    <span className="ml-1 text-[0.5em] text-encre-secondaire">{r.unite}</span>
+                  )}
+                </dd>
+                <dt className="mt-2.5 text-[12px] text-encre-secondaire">{r.legende}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </header>
   );
@@ -90,10 +144,8 @@ function These() {
  *
  * Les libellés, les messages et les traits de bordure viennent de
  * `src/components/ui/taxonomie.ts` — la même source que les champs de saisie.
- * Une famille renommée ici et là-bas ne peut pas diverger.
- *
- * Le trait de bordure ne suffit pas et n'est pas censé suffire : chaque carte
- * nomme sa famille en toutes lettres. Voir docs/06-design-system.md §6.
+ * Le trait de bordure ne suffit pas : chaque carte nomme sa famille en toutes
+ * lettres. Voir docs/06-design-system.md §6.
  */
 const EXEMPLES: Readonly<Record<Famille, string>> = {
   negociable: "Taux nominal, assurance emprunteur, frais de dossier, choix de la garantie, indemnités de remboursement anticipé.",
@@ -105,27 +157,25 @@ const ORDRE: readonly Famille[] = ["negociable", "contraint", "reglementaire"];
 
 function Taxonomie() {
   return (
-    <section className="border-b border-filet py-10 lg:py-12">
-      <h2 className="text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
-        Les trois familles de paramètres
-      </h2>
-      <p className="mt-3 max-w-[80ch] text-[14px] leading-[1.6]">
-        Tout paramètre d&apos;une opération immobilière appartient à l&apos;une de ces trois
-        familles. Dans chaque module, un champ porte la sienne en toutes lettres. Savoir laquelle
-        est la différence entre subir un chiffre et pouvoir en discuter.
-      </p>
+    <section className="border-t border-filet py-11 lg:py-14">
+      <SectionTete
+        titre="Les trois familles de paramètres"
+        chapo="Tout paramètre d'une opération immobilière appartient à l'une de ces trois familles. Dans chaque module, un champ porte la sienne en toutes lettres. Savoir laquelle est la différence entre subir un chiffre et pouvoir en discuter."
+      />
 
-      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-filet bg-filet sm:grid-cols-3">
         {ORDRE.map((famille) => {
           const style = FAMILLES[famille];
           return (
             <li
               key={famille}
               data-famille={famille}
-              className={`${style.bordure} bg-panneau px-4 py-4`}
+              className={`${style.bordure} bg-panneau px-5 py-5`}
             >
-              <h3 className="font-titre text-[17px] font-semibold capitalize">{style.libelle}</h3>
-              <p className="mt-2 text-[13px] leading-[1.6]">{style.message}</p>
+              <h3 className="font-titre text-[18px] font-medium capitalize text-encre">
+                {style.libelle}
+              </h3>
+              <p className="mt-2 text-[13px] leading-[1.6] text-encre">{style.message}</p>
               <p className="mt-3 text-[12px] leading-[1.55] text-encre-secondaire">
                 {EXEMPLES[famille]}
               </p>
@@ -144,32 +194,11 @@ function Taxonomie() {
 
 /* -------------------------------------------------------------------------- */
 
-/**
- * CE QUI EXISTE, ET CE QUI N'EXISTE PAS ENCORE
- *
- * Un module à venir n'est ni un lien, ni un bouton, ni quoi que ce soit qui
- * réponde au clic ou au clavier : c'est une ligne de liste qui porte la mention
- * « à venir » en toutes lettres. Le test `tests/e2e/accueil.spec.ts` échoue si
- * l'un d'eux redevient cliquable.
- */
 interface Module {
   readonly cle: string;
   readonly nom: string;
   readonly resume: string;
   readonly lien: string | null;
-  /**
-   * Second niveau du même module, quand il en a un — `UI-007`.
-   *
-   * « Acheter ou louer » est le premier module à en porter deux : la
-   * spécification le décrit ainsi, un niveau simple et un niveau approfondi.
-   * Une seconde carte les aurait présentés comme deux modules et aurait faussé
-   * le décompte annoncé juste au-dessus ; un lien de plus sur la même carte dit
-   * ce qui est : un module, deux écrans.
-   *
-   * Il est **hors** du lien qui enveloppe la carte, et il doit le rester : un
-   * `<a>` dans un `<a>` est du HTML invalide, que les navigateurs réparent
-   * chacun à leur façon.
-   */
   readonly approfondi?: { readonly lien: string; readonly libelle: string };
 }
 
@@ -189,7 +218,7 @@ const MODULES: readonly Module[] = [
     lien: "/comparaison",
     approfondi: {
       lien: "/comparaison/patrimoine",
-      libelle: "Niveau approfondi : les deux patrimoines à l'horizon →",
+      libelle: "Niveau approfondi : les deux patrimoines à l'horizon",
     },
   },
   {
@@ -222,50 +251,34 @@ function nombreEcrit(n: number): string {
   return EN_LETTRES[n] ?? String(n);
 }
 
-/**
- * Majuscule initiale d'une phrase composée.
- *
- * Le décompte ouvre une phrase, et « deux modules sont en ligne » y est arrivé
- * en minuscule le jour où le texte a cessé d'être écrit à la main : la variante
- * à un module commençait par « Un », la variante générale par le mot du nombre.
- * La garde du décompte ne l'a pas vu — elle comparait sans tenir compte de la
- * casse, ce qui était le bon choix pour les noms de modules et le mauvais pour
- * le premier caractère.
- */
 function capitale(phrase: string): string {
   return phrase.charAt(0).toUpperCase() + phrase.slice(1);
 }
 
 function Modules() {
-  /*
-    Le décompte et les noms se DÉDUISENT de la liste — `UI-014`.
-
-    Ils étaient écrits à la main : « Un seul module est en ligne : le crédit. Les
-    quatre autres… ». Ouvrir la comparaison rendait donc la phrase fausse sans
-    qu'aucun test ne la voie, parce qu'aucun test ne relit une phrase. Le seul
-    endroit où l'état d'un module s'écrit est désormais son champ `lien`.
-  */
   const ouverts = MODULES.filter((m) => m.lien !== null);
   const aVenir = MODULES.filter((m) => m.lien === null);
   const noms = ouverts.map((m) => m.nom.toLowerCase());
 
   return (
-    <section className="border-b border-filet py-10 lg:py-12">
-      <h2 className="text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
-        Ce qui est en ligne, et ce qui ne l&apos;est pas
-      </h2>
-      <p className="mt-3 max-w-[80ch] text-[14px] leading-[1.6]">
-        {ouverts.length === 1
-          ? `Un seul module est en ligne : ${noms[0]}.`
-          : capitale(
-              `${nombreEcrit(ouverts.length)} modules sont en ligne : ${noms.slice(0, -1).join(", ")} et ${noms.at(-1)}.`,
-            )}{" "}
-        Les {nombreEcrit(aVenir.length)} autres sont écrits dans le plan et n&apos;existent pas
-        encore. Ils sont listés ici pour dire où va le produit, pas pour laisser croire
-        qu&apos;ils répondraient.
-      </p>
+    <section className="border-t border-filet py-11 lg:py-14">
+      <SectionTete
+        titre="Ce qui est en ligne, et ce qui ne l'est pas"
+        chapo={
+          <>
+            {ouverts.length === 1
+              ? `Un seul module est en ligne : ${noms[0]}.`
+              : capitale(
+                  `${nombreEcrit(ouverts.length)} modules sont en ligne : ${noms.slice(0, -1).join(", ")} et ${noms.at(-1)}.`,
+                )}{" "}
+            Les {nombreEcrit(aVenir.length)} autres sont écrits dans le plan et n&apos;existent pas
+            encore. Ils sont listés ici pour dire où va le produit, pas pour laisser croire
+            qu&apos;ils répondraient.
+          </>
+        }
+      />
 
-      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {MODULES.map((module) =>
           module.lien !== null ? (
             <li
@@ -276,41 +289,27 @@ function Modules() {
             >
               <Link
                 href={module.lien}
-                className="block grow px-4 py-4 transition-colors
+                className="block grow px-5 py-5 transition-colors
                            hover:bg-survol-fond focus-visible:outline focus-visible:outline-2
                            focus-visible:-outline-offset-2 focus-visible:outline-accent"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-titre text-[16px] font-semibold">{module.nom}</h3>
-                  <span className="shrink-0 border border-accent px-1.5 py-px text-[9px] uppercase tracking-[0.05em] text-accent">
+                  <h3 className="font-titre text-[17px] font-medium text-encre">{module.nom}</h3>
+                  <span className="shrink-0 border border-accent px-1.5 py-px text-[11px] text-accent">
                     en ligne
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] leading-[1.55] text-encre-secondaire">
                   {module.resume}
                 </p>
-                {/*
-                  Le libellé ne nomme plus le crédit. Toute la carte est le lien, et
-                  son nom accessible commence par le titre du module : « Crédit …
-                  Ouvrir le module → » se lit entier au lecteur d'écran. Nommer un
-                  module ici obligeait à le renommer à chaque ouverture, et c'est
-                  exactement l'oubli que `UI-014` a eu à réparer.
-                */}
                 <span className="mt-3 inline-block text-[13px] text-accent">
-                  Ouvrir le module →
+                  Ouvrir le module
                 </span>
               </Link>
-              {/*
-                Le second niveau, hors du lien de la carte — un `<a>` dans un
-                `<a>` est invalide. Il est présenté comme ce qu'il est : un
-                second écran du même module, et non un module de plus. La garde
-                d'accueil compte les LIENS des cartes ouvertes, pas les cartes,
-                et rougit donc si cette route n'est pas déclarée.
-              */}
               {module.approfondi && (
                 <Link
                   href={module.approfondi.lien}
-                  className="block border-t border-filet px-4 py-2.5 text-[13px] text-accent
+                  className="block border-t border-filet px-5 py-2.5 text-[13px] text-accent
                              transition-colors hover:bg-survol-fond hover:text-accent-survol
                              focus-visible:outline focus-visible:outline-2
                              focus-visible:-outline-offset-2 focus-visible:outline-accent"
@@ -324,13 +323,13 @@ function Modules() {
               key={module.cle}
               data-module={module.cle}
               data-etat="a-venir"
-              className="border border-dashed border-desactive-filet px-4 py-4"
+              className="border border-dashed border-desactive-filet px-5 py-5"
             >
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-titre text-[16px] font-semibold text-desactive-encre">
+                <h3 className="font-titre text-[17px] font-medium text-desactive-encre">
                   {module.nom}
                 </h3>
-                <span className="shrink-0 border border-desactive-filet px-1.5 py-px text-[9px] uppercase tracking-[0.05em] text-desactive-encre">
+                <span className="shrink-0 border border-desactive-filet px-1.5 py-px text-[11px] text-desactive-encre">
                   à venir
                 </span>
               </div>
@@ -348,18 +347,16 @@ function Modules() {
 /** Gratuit, sans compte, sans collecte — et la conséquence : le lien partageable. */
 function SansCompte() {
   return (
-    <section className="border-b border-filet py-10 lg:py-12">
-      <h2 className="text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
-        Gratuit, sans compte, sans collecte de données
-      </h2>
-      <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <p className="max-w-[62ch] text-[14px] leading-[1.6]">
+    <section className="border-t border-filet py-11 lg:py-14">
+      <SectionTete titre="Gratuit, sans compte, sans collecte de données" />
+      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <p className="max-w-[62ch] text-[14px] leading-[1.6] text-encre">
           Il n&apos;y a rien à créer et rien à accepter : ni compte, ni formulaire, ni bandeau de
           consentement. Les chiffres que vous saisissez ne partent nulle part — aucun serveur ne les
           reçoit, aucune régie ne les lit, et les polices de caractères elles-mêmes sont servies
           depuis ce site pour qu&apos;aucune adresse IP ne s&apos;échappe vers un tiers.
         </p>
-        <p className="max-w-[62ch] text-[14px] leading-[1.6]">
+        <p className="max-w-[62ch] text-[14px] leading-[1.6] text-encre">
           C&apos;est possible parce que l&apos;état d&apos;un scénario tient entièrement dans
           l&apos;adresse de la page. Chaque simulation est donc un lien : copiez-le pour la
           retrouver demain, envoyez-le à votre banquier ou à qui vous voudrez, il rouvrira
@@ -375,7 +372,7 @@ function SansCompte() {
 /** Le produit calcule, l'utilisateur décide. Et il dit son état d'avancement. */
 function Avertissement() {
   return (
-    <footer data-avertissement-accueil className="py-8 lg:py-10">
+    <footer data-avertissement-accueil className="border-t border-filet py-9 lg:py-11">
       <p className="max-w-[100ch] text-[12px] leading-[1.6] text-encre-secondaire">
         Cet outil ne constitue ni un conseil en investissement, ni un conseil fiscal, ni une offre de
         crédit. Il calcule des scénarios à partir des hypothèses que vous posez ; la décision reste
@@ -387,5 +384,26 @@ function Avertissement() {
         valeurs réglementaires portent la date et la source dont elles sont tirées.
       </p>
     </footer>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Tête de section Rim : un intitulé en casse de phrase (jamais de capitales
+ * espacées — Plancher Hallmark #9), posé sous un filet, avec un chapô optionnel.
+ */
+function SectionTete({ titre, chapo }: { titre: string; chapo?: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-1 gap-x-12 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <h2 className="font-titre text-[22px] font-medium leading-[1.1] tracking-[-0.03em] text-encre lg:text-[26px]">
+        {titre}
+      </h2>
+      {chapo && (
+        <p className="max-w-[72ch] self-end text-[14px] leading-[1.6] text-encre-secondaire">
+          {chapo}
+        </p>
+      )}
+    </div>
   );
 }

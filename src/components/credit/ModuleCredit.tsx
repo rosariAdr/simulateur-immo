@@ -50,35 +50,60 @@ export function ModuleCredit() {
   const annee = Math.min(Math.max(anneeChoisie ?? anneeBascule, 1), Math.max(dernier, 1));
 
   return (
-    <div className="min-h-full bg-papier px-6 py-6 text-encre lg:px-8">
-      <header className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-filet pb-3">
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-titre text-[21px] font-bold tracking-[-0.022em]">
-            Votre crédit, échéance par échéance
-          </h1>
-          <p className="text-[12px] text-encre-secondaire">
-            {formatEuros(plan.totalPrincipal)} sur {Math.round(scenario.dureeMois / 12)} ans
-          </p>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-[11px] text-encre-secondaire">
-            Barèmes du {plan.usury.quarter.replace("-T", ", trimestre ")}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              void navigator.clipboard?.writeText(window.location.href);
-              setCopie(true);
-              window.setTimeout(() => setCopie(false), 2200);
-            }}
-            className="border border-accent px-2.5 py-1 text-[12px] text-accent transition-colors
-                       hover:bg-survol-fond focus-visible:outline focus-visible:outline-2
-                       focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {copie ? "Lien copié" : "Copier le lien de ce scénario"}
-          </button>
+    <div className="min-h-full bg-papier text-encre">
+      {/*
+        HÉRO RIM — l'en-tête traité comme la barre de commande d'un instrument.
+        Titre en graisse moyenne, le résumé du prêt en mesure (Geist Mono), et
+        l'état des deux plafonds lu d'un coup d'œil avant le détail. Rien n'est
+        dupliqué du bandeau : le héros porte le contexte, le bandeau les chiffres.
+      */}
+      <header className="hm-band px-6 py-5 lg:px-8">
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+          <div className="min-w-0">
+            <h1 className="font-titre text-[26px] font-medium tracking-[-0.035em] text-encre lg:text-[32px]">
+              Votre crédit, échéance par échéance
+            </h1>
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[13px] text-encre-secondaire">
+              <span className="font-mono tabular-nums text-encre">
+                {formatEuros(plan.totalPrincipal)}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="text-encre">
+                <span className="font-mono tabular-nums">{Math.round(scenario.dureeMois / 12)}</span> ans
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums text-encre">
+                {formatPourcentage(scenario.taux)}
+              </span>
+              <span className="ml-1">
+                barèmes du {plan.usury.quarter.replace("-T", ", trimestre ")}
+              </span>
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(window.location.href);
+                setCopie(true);
+                window.setTimeout(() => setCopie(false), 2200);
+              }}
+              className="border border-accent px-3 py-1.5 text-[12px] text-accent transition-colors
+                         hover:bg-survol-fond focus-visible:outline focus-visible:outline-2
+                         focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {copie ? "Lien copié" : "Copier le lien de ce scénario"}
+            </button>
+            <div className="flex gap-2">
+              <StatutPlafond nom="Usure" conforme={plan.usury.compliant} />
+              <StatutPlafond nom="HCSF" conforme={plan.hcsf.compliant} />
+            </div>
+          </div>
         </div>
       </header>
+
+      <div className="px-6 py-6 lg:px-8">
 
       <div
         className="grid grid-cols-1 gap-5
@@ -131,7 +156,7 @@ export function ModuleCredit() {
 
         <div className="flex min-w-0 flex-col gap-5 lg:col-start-2 lg:row-start-2">
           <section className="border border-filet bg-panneau px-3.5 py-3">
-            <p className="mb-2 text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
+            <p className="mb-2 text-[12px] text-encre-secondaire">
               Répartition de ce que vous verserez
             </p>
             <Repartition plan={plan} />
@@ -142,7 +167,7 @@ export function ModuleCredit() {
           <TableauAmortissement plan={plan} annee={annee} onAnnee={setAnneeChoisie} />
 
           <section className="border-t border-filet pt-3">
-            <p className="mb-1.5 text-[11px] uppercase tracking-[0.07em] text-encre-secondaire">
+            <p className="mb-1.5 text-[12px] text-encre-secondaire">
               Ce que ce calcul ne dit pas
             </p>
             <p className="max-w-[88ch] text-[12px] leading-[1.6]">
@@ -190,7 +215,29 @@ export function ModuleCredit() {
           </section>
         </div>
       </div>
+      </div>
     </div>
+  );
+}
+
+/**
+ * Pastille d'état d'un plafond, lue d'un coup d'œil dans le héros. Jamais la
+ * couleur seule : l'état est écrit (« conforme » / « dépassé »), le brique ne
+ * fait que le souligner — même convention que l'alerte détaillée plus bas.
+ */
+function StatutPlafond({ nom, conforme }: { nom: string; conforme: boolean }) {
+  return (
+    <span
+      data-statut={nom.toLowerCase()}
+      className={`inline-flex items-baseline gap-1.5 border px-2 py-1 text-[11px] ${
+        conforme ? "border-filet text-encre-secondaire" : "border-interets text-interets-texte"
+      }`}
+    >
+      <span className="text-encre-secondaire">{nom}</span>
+      <span className={conforme ? "text-encre" : "text-interets-texte"}>
+        {conforme ? "conforme" : "dépassé"}
+      </span>
+    </span>
   );
 }
 
